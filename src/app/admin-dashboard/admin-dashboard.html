@@ -1,0 +1,30 @@
+<div *ngIf="menus && menus.length === 0">
+  <p>No menus available.</p>
+</div>
+
+<table *ngIf="menus && menus.length > 0" border="1" cellspacing="0" cellpadding="8">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Price (₹)</th>
+      <th>Description</th>
+      <th>Category ID</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let menu of menus">
+      <td>{{ menu.id }}</td>
+      <td>{{ menu.name }}</td>
+      <td>{{ menu.price }}</td>
+      <td>{{ menu.description }}</td>
+      <td>{{ menu.categoryId }}</td>
+      <td>
+        <button (click)="editMenu(menu)">Edit</button>
+        <button (click)="deleteMenu(menu.id)">Delete</button>
+        <button (click)="handleReview(menu.id)">Reviews</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,59 @@
+<div>
+  <h2>All Users</h2>
+
+  <table *ngIf="users.length > 0" border="1" cellspacing="0" cellpadding="8">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of users">
+        <td>{{ user.id }}</td>
+        <td>{{ user.name }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.role }}</td>
+        <td>
+          <button (click)="editUser(user)">Edit</button>
+          <button (click)="deleteUser(user.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="selectedUser" style="margin-top:20px;">
+    <h3>Edit User</h3>
+    <form (ngSubmit)="updateUser()" #userForm="ngForm">
+      <label>
+        Name:
+        <input [(ngModel)]="selectedUser.name" name="name" required />
+      </label>
+      <br />
+
+      <label>
+        Email:
+        <input [(ngModel)]="selectedUser.email" name="email" required />
+      </label>
+      <br />
+
+      <label>
+        Password:
+        <input type="password" [(ngModel)]="selectedUser.password" name="password" />
+      </label>
+      <br />
+
+      <label>
+        Role:
+        <input type="number" [(ngModel)]="selectedUser.role" name="role" required />
+      </label>
+      <br />
+
+      <button type="submit">Update</button>
+      <button type="button" (click)="cancelEdit()">Cancel</button>
+    </form>
+  </div>
+</div>

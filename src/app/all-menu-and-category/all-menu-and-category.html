@@ -1,0 +1,102 @@
+<div>
+  <h2>All Menus</h2>
+
+  <div *ngIf="menus && menus.length === 0">
+    <p>No menus available.</p>
+  </div>
+
+  <table *ngIf="menus && menus.length > 0" border="1" cellspacing="0" cellpadding="8">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Price (₹)</th>
+        <th>Description</th>
+        <th>Category ID</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let menu of menus">
+        <td>{{ menu.id }}</td>
+        <td>{{ menu.name }}</td>
+        <td>{{ menu.price }}</td>
+        <td>{{ menu.description }}</td>
+        <td>{{ menu.categoryId }}</td>
+        <td>
+          <button (click)="openEditForm(menu)">Edit</button>
+          <button (click)="deleteMenu(menu.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<hr />
+
+<!-- Create New Menu -->
+<div>
+  <h2>Create New Menu</h2>
+  <form (ngSubmit)="createMenu()" #menuForm="ngForm">
+    <label>
+      Name:
+      <input [(ngModel)]="newMenu.name" name="name" required />
+    </label>
+    <br />
+
+    <label>
+      Price:
+      <input type="number" [(ngModel)]="newMenu.price" name="price" required />
+    </label>
+    <br />
+
+    <label>
+      Description:
+      <textarea [(ngModel)]="newMenu.description" name="description"></textarea>
+    </label>
+    <br />
+
+    <label>
+      Category ID:
+      <input type="number" [(ngModel)]="newMenu.categoryId" name="categoryId" required />
+    </label>
+    <br />
+
+    <button type="submit">Create Menu</button>
+  </form>
+</div>
+
+<hr />
+
+<!-- Edit Menu Form -->
+<div *ngIf="editMenuData">
+  <h2>Edit Menu</h2>
+  <form (ngSubmit)="updateMenu()" #editForm="ngForm">
+    <label>
+      Name:
+      <input [(ngModel)]="editMenuData.name" name="editName" required />
+    </label>
+    <br />
+
+    <label>
+      Price:
+      <input type="number" [(ngModel)]="editMenuData.price" name="editPrice" required />
+    </label>
+    <br />
+
+    <label>
+      Description:
+      <textarea [(ngModel)]="editMenuData.description" name="editDescription"></textarea>
+    </label>
+    <br />
+
+    <label>
+      Category ID:
+      <input type="number" [(ngModel)]="editMenuData.categoryId" name="editCategoryId" required />
+    </label>
+    <br />
+
+    <button type="submit">Update Menu</button>
+    <button type="button" (click)="cancelEdit()">Cancel</button>
+  </form>
+</div>

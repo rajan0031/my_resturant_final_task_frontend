@@ -1,0 +1,78 @@
+<div>
+  <h2>Reservations</h2>
+
+  <!-- Create Reservation Form -->
+  <form (ngSubmit)="createReservation()" #reservationForm="ngForm">
+    <label>
+      User ID:
+      <input type="number" [(ngModel)]="newReservation.userId" name="userId" required />
+    </label>
+    <br />
+
+    <label>
+      Customer Name:
+      <input [(ngModel)]="newReservation.customerName" name="customerName" required />
+    </label>
+    <br />
+
+    <label>
+      Email:
+      <input type="email" [(ngModel)]="newReservation.email" name="email" required />
+    </label>
+    <br />
+
+    <label>
+      Phone Number:
+      <input [(ngModel)]="newReservation.phoneNumber" name="phoneNumber" required />
+    </label>
+    <br />
+
+    <label>
+      Party Size:
+      <input type="number" [(ngModel)]="newReservation.partySize" name="partySize" required />
+    </label>
+    <br />
+
+    <label>
+      Special Request:
+      <textarea [(ngModel)]="newReservation.specialRequest" name="specialRequest"></textarea>
+    </label>
+    <br />
+
+    <label>
+      Reservation Date:
+      <input type="date" [(ngModel)]="newReservation.reservationDate" name="reservationDate" required />
+    </label>
+    <br />
+
+    <button type="submit">Create Reservation</button>
+  </form>
+
+  <!-- Reservations Table -->
+  <table *ngIf="reservations.length > 0" border="1" cellspacing="0" cellpadding="8" style="margin-top:20px;">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>User ID</th>
+        <th>Customer Name</th>
+        <th>Email</th>
+        <th>Phone Number</th>
+        <th>Party Size</th>
+        <th>Special Request</th>
+        <th>Reservation Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let res of reservations">
+        <td>{{ res.id }}</td>
+        <td>{{ res.userId }}</td>
+        <td>{{ res.customerName }}</td>
+        <td>{{ res.email }}</td>
+        <td>{{ res.phoneNumber }}</td>
+        <td>{{ res.partySize }}</td>
+        <td>{{ res.specialRequest }}</td>
+        <td>{{ res.reservationDate | date }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

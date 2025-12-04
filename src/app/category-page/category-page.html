@@ -1,0 +1,70 @@
+<div>
+  <h2>Categories</h2>
+
+  <!-- Create Category Form -->
+  <form (ngSubmit)="createCategory()" #catForm="ngForm">
+    <label>
+      Name:
+      <input [(ngModel)]="category.name" name="name" required />
+    </label>
+    <br />
+
+    <label>
+      Image URL:
+      <input [(ngModel)]="category.imageurl" name="imageurl" />
+    </label>
+    <br />
+
+    <button type="submit">Create Category</button>
+  </form>
+
+  <!-- Categories Table -->
+  <table *ngIf="categories.length > 0" border="1" cellspacing="0" cellpadding="8" style="margin-top:20px;">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Image</th>
+      
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let cat of categories">
+        <td>{{ cat.id }}</td>
+        <td>{{ cat.name }}</td>
+        <td>
+          <img *ngIf="cat.imageUrl" [src]="cat.imageUrl" alt="{{ cat.name }}" width="80" />
+        </td>
+       
+        <td>
+          <button (click)="editCategory(cat)">Edit</button>
+          <button (click)="deleteCategory(cat.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Edit Category Form -->
+  <div *ngIf="selectedCategory" style="margin-top:20px;">
+    <h3>Edit Category</h3>
+    <form (ngSubmit)="updateCategory()" #editForm="ngForm">
+      <label>
+        Name:
+        <input [(ngModel)]="selectedCategory.name" name="editName" required />
+      </label>
+      <br />
+
+      <label>
+        Image URL:
+        <input [(ngModel)]="selectedCategory.imageurl" name="editImageurl" />
+      </label>
+      <br />
+
+      <button type="submit">Update</button>
+      <button type="button" (click)="cancelEdit()">Cancel</button>
+    </form>
+  </div>
+</div>
+<hr>
+

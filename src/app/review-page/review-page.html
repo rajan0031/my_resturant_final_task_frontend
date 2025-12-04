@@ -1,0 +1,62 @@
+<div>
+  <h2>Reviews</h2>
+
+  <!-- Add Review Form -->
+  <form (ngSubmit)="addReview()" #reviewForm="ngForm">
+    <label>
+      User ID:
+      <input type="number" [(ngModel)]="newReview.userid" name="userid" required />
+    </label>
+    <br />
+
+    <label>
+      Menu ID:
+      <input type="number" [(ngModel)]="newReview.menuId" name="menuId" required />
+    </label>
+    <br />
+
+    <label>
+      Description:
+      <textarea [(ngModel)]="newReview.description" name="description" required></textarea>
+    </label>
+    <br />
+
+    <label>
+      Rating:
+      <input type="number" [(ngModel)]="newReview.ratting" name="ratting" min="1" max="5" required />
+    </label>
+    <br />
+
+    <button type="submit">Add Review</button>
+  </form>
+
+  <!-- All Reviews Table -->
+  <table *ngIf="reviews.length > 0" border="1" cellspacing="0" cellpadding="8" style="margin-top:20px;">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>User ID</th>
+        <th>Menu ID</th>
+        <th>Description</th>
+        <th>Rating</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let rev of reviews">
+        <td>{{ rev.id }}</td>
+        <td>{{ rev.userId }}</td>
+        <td>{{ rev.menuId }}</td>
+        <td>{{ rev.description }}</td>
+        <td>{{ rev.ratting }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Single Review Display -->
+  <div *ngIf="singleReview" style="margin-top:20px;">
+    <h3>Review Details (ID: {{ singleReview.id }})</h3>
+    <p><strong>Menu ID:</strong> {{ singleReview.menuId }}</p>
+    <p><strong>Description:</strong> {{ singleReview.description }}</p>
+    <p><strong>Rating:</strong> {{ singleReview.ratting }}</p>
+  </div>
+</div>
